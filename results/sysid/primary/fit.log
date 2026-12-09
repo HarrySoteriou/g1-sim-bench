@@ -1,0 +1,9 @@
+held-out RMSE menagerie_defaults                 0.02778 rad
+held-out RMSE xr_teleoperate_gains               0.02320 rad
+held-out RMSE identified                         0.01693 rad
+held-out RMSE menagerie_with_fitted_delay        0.01799 rad
+held-out RMSE xr_teleoperate_with_fitted_delay   0.01759 rad
+held-out RMSE command_as_prediction              0.03396 rad
+held-out RMSE first_order_lag                    0.01725 rad
+held-out RMSE first_order_lag_plus_offsets       0.01573 rad
+wrote /tmp/claude-1000/s/294483378319/scratchpad/r10fit/primary/sysid_g1_left_arm_lerobot.json sha256=a823d34460dd96cdd7c8b6d6df44668c45a94ff51f4a2fe759264ea8d21cba57

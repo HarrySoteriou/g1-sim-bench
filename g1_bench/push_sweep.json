@@ -1,0 +1,17 @@
+{
+  "suite": "g1_stand_push",
+  "evaluator": "g1_bench.__main__:sweep_evaluate",
+  "seeds": [31],
+  "params": {"task": "stand", "worlds": 256, "seconds": 10, "protocol": "v2"},
+  "conditions": [
+    {"name": "push_0.3", "push": 0.3},
+    {"name": "push_0.6", "push": 0.6},
+    {"name": "push_0.9", "push": 0.9},
+    {"name": "push_1.2", "push": 1.2},
+    {"name": "push_1.5", "push": 1.5},
+    {"name": "push_0.6_lag_2", "push": 0.6, "lag": 2},
+    {"name": "push_0.6_lag_4", "push": 0.6, "lag": 4},
+    {"name": "push_0.6_lag_8", "push": 0.6, "lag": 8}
+  ],
+  "metrics": {"upright": "higher", "task": "higher", "physics": "higher"}
+}

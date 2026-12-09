@@ -1,0 +1,23 @@
+# Requirements note. Nothing here is installed by default: the two packages run
+# in separate, pre-built environments (see README.md).
+[project]
+name = "g1-sim-bench"
+version = "0.1.0"
+description = "Independent evaluator for mjlab Unitree G1 policies, plus CPU simulation tools"
+readme = "README.md"
+license = "MIT"
+requires-python = "~=3.12.0"
+dependencies = []
+
+[project.optional-dependencies]
+# g1_bench: build the environment from mjlab v1.6.1's own uv.lock (cu128 extra on GPU).
+g1_bench = ["mjlab==1.6.1", "mujoco-warp==3.11.0", "rsl-rl-lib==5.4.2"]
+# simlab: CPU tools. The system-ID tests need the sysid extra.
+simlab = ["mujoco-core[sysid]==4.1.0", "numpy", "scipy"]
+coacd = ["coacd"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+addopts = "-p no:cacheprovider"

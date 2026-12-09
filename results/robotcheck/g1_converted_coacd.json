@@ -1,0 +1,444 @@
+{
+ "path": "<outbox>/robotcheck/g1_29dof_rev_1_0_converted.xml",
+ "exit_code": 0,
+ "facts": {
+  "nq": 36,
+  "nv": 35,
+  "nu": 29,
+  "nbody": 31,
+  "total_mass_kg": 33.341142,
+  "timestep": 0.002,
+  "free_joint": true,
+  "keyframes": [
+   "home"
+  ],
+  "meshes": 35,
+  "collision_meshes": 24,
+  "coacd_installed": true,
+  "mesh_stats": [
+   {
+    "mesh": "pelvis",
+    "verts": 10620,
+    "hull_verts": 2021,
+    "convexity": 0.9141
+   },
+   {
+    "mesh": "pelvis_contour_link",
+    "verts": 18055,
+    "hull_verts": 5584,
+    "convexity": 0.0631
+   },
+   {
+    "mesh": "left_hip_pitch_link",
+    "verts": 1811,
+    "hull_verts": 917,
+    "convexity": 0.9228
+   },
+   {
+    "mesh": "left_hip_roll_link",
+    "verts": 1925,
+    "hull_verts": 1009,
+    "convexity": 0.7419
+   },
+   {
+    "mesh": "left_hip_yaw_link",
+    "verts": 2987,
+    "hull_verts": 673,
+    "convexity": 0.7499
+   },
+   {
+    "mesh": "left_knee_link",
+    "verts": 8558,
+    "hull_verts": 781,
+    "convexity": 0.5387
+   },
+   {
+    "mesh": "left_ankle_pitch_link",
+    "verts": 714,
+    "hull_verts": 130,
+    "convexity": 0.7504
+   },
+   {
+    "mesh": "left_ankle_roll_link",
+    "verts": 6543,
+    "hull_verts": 1235,
+    "convexity": 0.5688
+   },
+   {
+    "mesh": "right_hip_pitch_link",
+    "verts": 1807,
+    "hull_verts": 912,
+    "convexity": 0.9228
+   },
+   {
+    "mesh": "right_hip_roll_link",
+    "verts": 1930,
+    "hull_verts": 1017,
+    "convexity": 0.7419
+   },
+   {
+    "mesh": "right_hip_yaw_link",
+    "verts": 2987,
+    "hull_verts": 672,
+    "convexity": 0.7499
+   },
+   {
+    "mesh": "right_knee_link",
+    "verts": 8532,
+    "hull_verts": 782,
+    "convexity": 0.5387
+   },
+   {
+    "mesh": "right_ankle_pitch_link",
+    "verts": 714,
+    "hull_verts": 130,
+    "convexity": 0.7503
+   },
+   {
+    "mesh": "right_ankle_roll_link",
+    "verts": 6547,
+    "hull_verts": 1248,
+    "convexity": 0.5688
+   },
+   {
+    "mesh": "waist_yaw_link_rev_1_0",
+    "verts": 6100,
+    "hull_verts": 224,
+    "convexity": 0.6744
+   },
+   {
+    "mesh": "waist_roll_link_rev_1_0",
+    "verts": 858,
+    "hull_verts": 499,
+    "convexity": 0.6577
+   },
+   {
+    "mesh": "torso_link_rev_1_0",
+    "verts": 25663,
+    "hull_verts": 1296,
+    "convexity": 0.5597
+   },
+   {
+    "mesh": "logo_link",
+    "verts": 2462,
+    "hull_verts": 1214,
+    "convexity": 0.0253
+   },
+   {
+    "mesh": "head_link",
+    "verts": 9327,
+    "hull_verts": 2167,
+    "convexity": 0.401
+   },
+   {
+    "mesh": "left_shoulder_pitch_link",
+    "verts": 1770,
+    "hull_verts": 1016,
+    "convexity": 0.9583
+   },
+   {
+    "mesh": "left_shoulder_roll_link",
+    "verts": 4004,
+    "hull_verts": 1017,
+    "convexity": 0.3123
+   },
+   {
+    "mesh": "left_shoulder_yaw_link",
+    "verts": 2493,
+    "hull_verts": 697,
+    "convexity": 0.7087
+   },
+   {
+    "mesh": "left_elbow_link",
+    "verts": 905,
+    "hull_verts": 423,
+    "convexity": 0.6723
+   },
+   {
+    "mesh": "left_wrist_roll_link",
+    "verts": 3563,
+    "hull_verts": 1935,
+    "convexity": 0.0935
+   },
+   {
+    "mesh": "left_wrist_pitch_link",
+    "verts": 861,
+    "hull_verts": 533,
+    "convexity": 0.8896
+   },
+   {
+    "mesh": "left_wrist_yaw_link",
+    "verts": 3188,
+    "hull_verts": 1637,
+    "convexity": 0.0955
+   },
+   {
+    "mesh": "left_rubber_hand",
+    "verts": 22876,
+    "hull_verts": 3191,
+    "convexity": 0.4252
+   },
+   {
+    "mesh": "right_shoulder_pitch_link",
+    "verts": 1770,
+    "hull_verts": 1015,
+    "convexity": 0.9582
+   },
+   {
+    "mesh": "right_shoulder_roll_link",
+    "verts": 4020,
+    "hull_verts": 1013,
+    "convexity": 0.3123
+   },
+   {
+    "mesh": "right_shoulder_yaw_link",
+    "verts": 2501,
+    "hull_verts": 699,
+    "convexity": 0.7087
+   },
+   {
+    "mesh": "right_elbow_link",
+    "verts": 889,
+    "hull_verts": 418,
+    "convexity": 0.6722
+   },
+   {
+    "mesh": "right_wrist_roll_link",
+    "verts": 3562,
+    "hull_verts": 1973,
+    "convexity": 0.0935
+   },
+   {
+    "mesh": "right_wrist_pitch_link",
+    "verts": 797,
+    "hull_verts": 513,
+    "convexity": 0.8895
+   },
+   {
+    "mesh": "right_wrist_yaw_link",
+    "verts": 3425,
+    "hull_verts": 1767,
+    "convexity": 0.0954
+   },
+   {
+    "mesh": "right_rubber_hand",
+    "verts": 21928,
+    "hull_verts": 2966,
+    "convexity": 0.4252
+   }
+  ],
+  "feet": [
+   "left_ankle_roll_link",
+   "right_ankle_roll_link"
+  ],
+  "settle": {
+   "seconds": 2.0,
+   "finite": true,
+   "mj_warnings": {},
+   "peak_penetration_m": 0.03327,
+   "peak_pair": "floor|torso_link/geom41",
+   "resting_penetration_m": 0.0004,
+   "resting_pair": "floor|right_hip_yaw_link/geom24",
+   "base_z_start": 0.785202,
+   "base_z_end": 0.09377781804057062
+  }
+ },
+ "findings": [
+  {
+   "code": "joint.zero_armature",
+   "severity": "warning",
+   "object": "29 actuated joints",
+   "value": 0.0,
+   "limit": null,
+   "message": "no reflected rotor inertia; identify it (simlab.sysid_demo) or take it from the motor data"
+  },
+  {
+   "code": "mesh.nonconvex_collision",
+   "severity": "warning",
+   "object": "20 collision meshes",
+   "value": {
+    "pelvis_contour_link": 0.0631,
+    "left_hip_roll_link": 0.7419,
+    "left_hip_yaw_link": 0.7499,
+    "left_knee_link": 0.5387,
+    "left_ankle_pitch_link": 0.7504,
+    "right_hip_roll_link": 0.7419,
+    "right_hip_yaw_link": 0.7499,
+    "right_knee_link": 0.5387,
+    "right_ankle_pitch_link": 0.7503,
+    "torso_link_rev_1_0": 0.5597,
+    "logo_link": 0.0253,
+    "head_link": 0.401,
+    "left_shoulder_yaw_link": 0.7087,
+    "left_elbow_link": 0.6723,
+    "left_wrist_roll_link": 0.0935,
+    "left_wrist_yaw_link": 0.0955,
+    "right_shoulder_yaw_link": 0.7087,
+    "right_elbow_link": 0.6722,
+    "right_wrist_roll_link": 0.0935,
+    "right_wrist_yaw_link": 0.0954
+   },
+   "limit": 0.85,
+   "message": "MuJoCo collides with the convex hull; needs a convex decomposition or primitives. CoACD is installed"
+  },
+  {
+   "code": "mesh.coacd",
+   "severity": "info",
+   "object": "20 collision meshes",
+   "value": {
+    "pelvis_contour_link": {
+     "parts": 61,
+     "convexity": 0.0631,
+     "decomposed": 0.4292
+    },
+    "left_hip_roll_link": {
+     "parts": 28,
+     "convexity": 0.7419,
+     "decomposed": 0.8778
+    },
+    "left_hip_yaw_link": {
+     "parts": 14,
+     "convexity": 0.7499,
+     "decomposed": 0.8993
+    },
+    "left_knee_link": {
+     "parts": 37,
+     "convexity": 0.5387,
+     "decomposed": 0.6643
+    },
+    "left_ankle_pitch_link": {
+     "parts": 43,
+     "convexity": 0.7504,
+     "decomposed": 0.8677
+    },
+    "right_hip_roll_link": {
+     "parts": 28,
+     "convexity": 0.7419,
+     "decomposed": 0.8742
+    },
+    "right_hip_yaw_link": {
+     "parts": 15,
+     "convexity": 0.7499,
+     "decomposed": 0.902
+    },
+    "right_knee_link": {
+     "parts": 35,
+     "convexity": 0.5387,
+     "decomposed": 0.6534
+    },
+    "right_ankle_pitch_link": {
+     "parts": 44,
+     "convexity": 0.7503,
+     "decomposed": 0.867
+    },
+    "torso_link_rev_1_0": {
+     "parts": 92,
+     "convexity": 0.5597,
+     "decomposed": 0.7329
+    },
+    "logo_link": {
+     "parts": 12,
+     "convexity": 0.0253,
+     "decomposed": 0.4077
+    },
+    "head_link": {
+     "parts": 18,
+     "convexity": 0.401,
+     "decomposed": 0.9398
+    },
+    "left_shoulder_yaw_link": {
+     "parts": 27,
+     "convexity": 0.7087,
+     "decomposed": 0.8942
+    },
+    "left_elbow_link": {
+     "parts": 11,
+     "convexity": 0.6723,
+     "decomposed": 0.8889
+    },
+    "left_wrist_roll_link": {
+     "parts": 48,
+     "convexity": 0.0935,
+     "decomposed": 0.7395
+    },
+    "left_wrist_yaw_link": {
+     "parts": 65,
+     "convexity": 0.0955,
+     "decomposed": 0.7389
+    },
+    "right_shoulder_yaw_link": {
+     "parts": 24,
+     "convexity": 0.7087,
+     "decomposed": 0.8916
+    },
+    "right_elbow_link": {
+     "parts": 12,
+     "convexity": 0.6722,
+     "decomposed": 0.9673
+    },
+    "right_wrist_roll_link": {
+     "parts": 50,
+     "convexity": 0.0935,
+     "decomposed": 0.7385
+    },
+    "right_wrist_yaw_link": {
+     "parts": 63,
+     "convexity": 0.0954,
+     "decomposed": 0.5559
+    }
+   },
+   "limit": 0.85,
+   "message": "CoACD (threshold 0.05): part count; 'decomposed' is mesh volume / summed part-hull volume"
+  },
+  {
+   "code": "mesh.large_hull",
+   "severity": "warning",
+   "object": "24 collision meshes",
+   "value": {
+    "pelvis_contour_link": 5584,
+    "left_hip_pitch_link": 917,
+    "left_hip_roll_link": 1009,
+    "left_hip_yaw_link": 673,
+    "left_knee_link": 781,
+    "left_ankle_pitch_link": 130,
+    "right_hip_pitch_link": 912,
+    "right_hip_roll_link": 1017,
+    "right_hip_yaw_link": 672,
+    "right_knee_link": 782,
+    "right_ankle_pitch_link": 130,
+    "torso_link_rev_1_0": 1296,
+    "logo_link": 1214,
+    "head_link": 2167,
+    "left_shoulder_yaw_link": 697,
+    "left_elbow_link": 423,
+    "left_wrist_roll_link": 1935,
+    "left_wrist_pitch_link": 533,
+    "left_wrist_yaw_link": 1637,
+    "right_shoulder_yaw_link": 699,
+    "right_elbow_link": 418,
+    "right_wrist_roll_link": 1973,
+    "right_wrist_pitch_link": 513,
+    "right_wrist_yaw_link": 1767
+   },
+   "limit": 128,
+   "message": "large hulls slow collision; simplify or set maxhullvert"
+  },
+  {
+   "code": "mesh.nonconvex_visual",
+   "severity": "info",
+   "object": "8 visual-only meshes",
+   "value": null,
+   "limit": null,
+   "message": "non-convex but not used for collision"
+  },
+  {
+   "code": "settle.peak_penetration",
+   "severity": "warning",
+   "object": "floor|torso_link/geom41",
+   "value": 0.033269,
+   "limit": 0.015,
+   "message": "transient (e.g. an impact while falling); soften or stiffen that contact's solref"
+  }
+ ],
+ "diff": null
+}

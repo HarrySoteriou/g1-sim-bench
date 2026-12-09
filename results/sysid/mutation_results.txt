@@ -1,0 +1,2 @@
+Adapted reviewer harness (mutate_r10.py), capped --class cpu, MuJoCo 4.1 + CoACD overlay, 22 mutants: 22 killed, 0 survived.
+M1-M18 as in R10 (strings updated to the new code); M19 no timestep label fix; M20 offset sign; M21 single start; M22 keep worst start.

@@ -1,0 +1,305 @@
+{
+ "label": "REAL hardware data: Unitree G1 teleoperation (LeRobot); left arm, position commands only",
+ "dataset": {
+  "repo": "unitreerobotics/G1_Dex3_PickGum_Dataset",
+  "revision": "5c7e6ef9787f359f08aacd56a30c1fdc81882c77",
+  "slice": "ep0-7_5c7e6ef.npz",
+  "slice_sha256": "1c7d1e8deccc6d03e8c19757e5e4e10ab6cd3bef1e0f5524fb6e0808a5549e7f",
+  "train_episodes": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "heldout_episodes": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "fps": 30.0,
+  "train_frames": 2011,
+  "heldout_frames": 1772,
+  "heldout_scored_samples": 1736,
+  "scored_from_s": 0.3
+ },
+ "model": "Menagerie G1 with Dex3 hands, welded, left arm only, gravcomp on arm, from <cache>/g1_menagerie-526cc49/g1_with_hands.xml",
+ "model_sha256": "a6d88c9efde50e9715c71e590ce1a8d3515a0099df7f36e62add8204dae758ad",
+ "assumptions": [
+  "commands are PD targets with gravity feedforward (xr_teleoperate G1_29), held per 30 Hz frame",
+  "a single pure delay, shared by all joints, covers transport and sampling latency",
+  "no contact is modelled (table, object or self-collision); the gum payload is ignored",
+  "the controller's 30 rad/s limit on target velocity is not modelled"
+ ],
+ "parameters": [
+  {
+   "parameter": "left_shoulder_pitch_joint.kp",
+   "menagerie": 500.0,
+   "xr_teleoperate": 80.0,
+   "identified": 488.2215065567812,
+   "half_width_95": 190.40951147214304
+  },
+  {
+   "parameter": "left_shoulder_roll_joint.kp",
+   "menagerie": 500.0,
+   "xr_teleoperate": 80.0,
+   "identified": 315.20246091152717,
+   "half_width_95": 180.39804376614484
+  },
+  {
+   "parameter": "left_shoulder_yaw_joint.kp",
+   "menagerie": 500.0,
+   "xr_teleoperate": 80.0,
+   "identified": 263.914594282493,
+   "half_width_95": 138.46807592522453
+  },
+  {
+   "parameter": "left_elbow_joint.kp",
+   "menagerie": 500.0,
+   "xr_teleoperate": 80.0,
+   "identified": 31.933516812808413,
+   "half_width_95": 17.024331134072437
+  },
+  {
+   "parameter": "left_wrist_roll_joint.kp",
+   "menagerie": 500.0,
+   "xr_teleoperate": 40.0,
+   "identified": 16.601027149804512,
+   "half_width_95": 16.814881770744382
+  },
+  {
+   "parameter": "left_wrist_pitch_joint.kp",
+   "menagerie": 500.0,
+   "xr_teleoperate": 40.0,
+   "identified": 517.903363639847,
+   "half_width_95": 175.23826303616428
+  },
+  {
+   "parameter": "left_wrist_yaw_joint.kp",
+   "menagerie": 500.0,
+   "xr_teleoperate": 40.0,
+   "identified": 20.610790966370544,
+   "half_width_95": 14.812997052665118
+  },
+  {
+   "parameter": "left_shoulder_pitch_joint.kd",
+   "menagerie": 15.677530205895847,
+   "xr_teleoperate": 3.0,
+   "identified": 50.0,
+   "half_width_95": 19.72879181875822
+  },
+  {
+   "parameter": "left_shoulder_roll_joint.kd",
+   "menagerie": 10.628177177784888,
+   "xr_teleoperate": 3.0,
+   "identified": 35.16759700264241,
+   "half_width_95": 20.03232540890622
+  },
+  {
+   "parameter": "left_shoulder_yaw_joint.kd",
+   "menagerie": 8.92138589783069,
+   "xr_teleoperate": 3.0,
+   "identified": 31.17437257178535,
+   "half_width_95": 16.41147272171383
+  },
+  {
+   "parameter": "left_elbow_joint.kd",
+   "menagerie": 8.450233401792275,
+   "xr_teleoperate": 3.0,
+   "identified": 3.931534355336204,
+   "half_width_95": 2.035171497394375
+  },
+  {
+   "parameter": "left_wrist_roll_joint.kd",
+   "menagerie": 4.694101510034002,
+   "xr_teleoperate": 1.5,
+   "identified": 1.5751662060053278,
+   "half_width_95": 1.5661152074575422
+  },
+  {
+   "parameter": "left_wrist_pitch_joint.kd",
+   "menagerie": 5.443054803783824,
+   "xr_teleoperate": 1.5,
+   "identified": 50.0,
+   "half_width_95": 18.729978267355655
+  },
+  {
+   "parameter": "left_wrist_yaw_joint.kd",
+   "menagerie": 5.2009337711479064,
+   "xr_teleoperate": 1.5,
+   "identified": 1.89926222663919,
+   "half_width_95": 1.3418858152230564
+  },
+  {
+   "parameter": "left_shoulder_pitch_joint.frictionloss",
+   "menagerie": 0.3,
+   "xr_teleoperate": 0.3,
+   "identified": 3.0,
+   "half_width_95": 1.5167729132420698
+  },
+  {
+   "parameter": "left_shoulder_roll_joint.frictionloss",
+   "menagerie": 0.3,
+   "xr_teleoperate": 0.3,
+   "identified": 1.5237993602589257,
+   "half_width_95": 1.1015862827050185
+  },
+  {
+   "parameter": "left_shoulder_yaw_joint.frictionloss",
+   "menagerie": 0.3,
+   "xr_teleoperate": 0.3,
+   "identified": 1.199772346789171,
+   "half_width_95": 0.8152966452130627
+  },
+  {
+   "parameter": "left_elbow_joint.frictionloss",
+   "menagerie": 0.3,
+   "xr_teleoperate": 0.3,
+   "identified": 0.33013742740235363,
+   "half_width_95": 0.18247791765944552
+  },
+  {
+   "parameter": "left_wrist_roll_joint.frictionloss",
+   "menagerie": 0.3,
+   "xr_teleoperate": 0.3,
+   "identified": 0.1122570158796577,
+   "half_width_95": 0.11901520599130663
+  },
+  {
+   "parameter": "left_wrist_pitch_joint.frictionloss",
+   "menagerie": 0.3,
+   "xr_teleoperate": 0.3,
+   "identified": 1.3004150016093534,
+   "half_width_95": 0.5471423746148185
+  },
+  {
+   "parameter": "left_wrist_yaw_joint.frictionloss",
+   "menagerie": 0.3,
+   "xr_teleoperate": 0.3,
+   "identified": 0.14731881522221832,
+   "half_width_95": 0.11683783924491398
+  },
+  {
+   "parameter": "delay",
+   "menagerie": 0.0,
+   "xr_teleoperate": 0.0,
+   "identified": 0.005308824654574377,
+   "half_width_95": 0.0051583266903269444
+  }
+ ],
+ "heldout_rmse": {
+  "menagerie_defaults": {
+   "all_rad": 0.02778379868560886,
+   "per_joint_rad": {
+    "left_shoulder_pitch_joint": 0.02477,
+    "left_shoulder_roll_joint": 0.03234,
+    "left_shoulder_yaw_joint": 0.02044,
+    "left_elbow_joint": 0.03735,
+    "left_wrist_roll_joint": 0.02659,
+    "left_wrist_pitch_joint": 0.02726,
+    "left_wrist_yaw_joint": 0.02195
+   },
+   "delay_s": 0.0
+  },
+  "xr_teleoperate_gains": {
+   "all_rad": 0.023198695307758564,
+   "per_joint_rad": {
+    "left_shoulder_pitch_joint": 0.02291,
+    "left_shoulder_roll_joint": 0.03031,
+    "left_shoulder_yaw_joint": 0.01642,
+    "left_elbow_joint": 0.03174,
+    "left_wrist_roll_joint": 0.01796,
+    "left_wrist_pitch_joint": 0.02205,
+    "left_wrist_yaw_joint": 0.01542
+   },
+   "delay_s": 0.0
+  },
+  "identified": {
+   "all_rad": 0.01693458457259686,
+   "per_joint_rad": {
+    "left_shoulder_pitch_joint": 0.01713,
+    "left_shoulder_roll_joint": 0.02708,
+    "left_shoulder_yaw_joint": 0.00976,
+    "left_elbow_joint": 0.01888,
+    "left_wrist_roll_joint": 0.00735,
+    "left_wrist_pitch_joint": 0.01877,
+    "left_wrist_yaw_joint": 0.01106
+   },
+   "delay_s": 0.005308824654574377
+  },
+  "menagerie_with_fitted_delay": {
+   "all_rad": 0.017985229637577538,
+   "per_joint_rad": {
+    "left_shoulder_pitch_joint": 0.01773,
+    "left_shoulder_roll_joint": 0.02752,
+    "left_shoulder_yaw_joint": 0.01104,
+    "left_elbow_joint": 0.02078,
+    "left_wrist_roll_joint": 0.01019,
+    "left_wrist_pitch_joint": 0.01927,
+    "left_wrist_yaw_joint": 0.01281
+   },
+   "delay_s": 0.11007107487923135
+  },
+  "xr_teleoperate_with_fitted_delay": {
+   "all_rad": 0.01759052663043411,
+   "per_joint_rad": {
+    "left_shoulder_pitch_joint": 0.01735,
+    "left_shoulder_roll_joint": 0.02721,
+    "left_shoulder_yaw_joint": 0.01039,
+    "left_elbow_joint": 0.02075,
+    "left_wrist_roll_joint": 0.00902,
+    "left_wrist_pitch_joint": 0.01938,
+    "left_wrist_yaw_joint": 0.01135
+   },
+   "delay_s": 0.07202724098084927
+  },
+  "command_as_prediction": {
+   "all_rad": 0.03396153357084687
+  },
+  "first_order_lag": {
+   "all_rad": 0.017251410788711733,
+   "tau_s": 0.1275837625271386
+  },
+  "first_order_lag_plus_offsets": {
+   "all_rad": 0.015725039298662983,
+   "tau_s": 0.1275837625271386,
+   "offsets_rad": {
+    "left_shoulder_pitch_joint": -0.00505,
+    "left_shoulder_roll_joint": 0.00568,
+    "left_shoulder_yaw_joint": -0.00208,
+    "left_elbow_joint": -0.01364,
+    "left_wrist_roll_joint": -0.00107,
+    "left_wrist_pitch_joint": -0.01814,
+    "left_wrist_yaw_joint": -0.00077
+   }
+  }
+ },
+ "improvement_vs_menagerie": 1.6406542815681429,
+ "improvement_vs_first_order_lag": 1.0187088271788818,
+ "diagnostics": {
+  "chosen_start": "menagerie",
+  "starts": {
+   "menagerie": {
+    "train_rmse_rad": 0.016336082239774546,
+    "termination": "Terminated after 21 iterations: insufficient reduction. y: 1.845, Residual evals: 685",
+    "seconds": 92.5
+   },
+   "xr_teleoperate": {
+    "train_rmse_rad": 0.016349961940469112,
+    "termination": "Terminated after 39 iterations: maximum iterations reached. y: 1.848, Residual evals: 1011",
+    "seconds": 108.0
+   }
+  },
+  "n_residuals": 13825,
+  "n_params": 22,
+  "train_rmse_rad": 0.016336082239774546,
+  "cond_JtJ": 885041248550.0518,
+  "t_quantile_95": 1.9601358657056083,
+  "interval_caveat": "residuals are autocorrelated model error, not white noise; intervals are optimistic"
+ },
+ "versions": {
+  "mujoco": "4.1.0",
+  "numpy": "2.4.6",
+  "python": "3.12.10"
+ }
+}

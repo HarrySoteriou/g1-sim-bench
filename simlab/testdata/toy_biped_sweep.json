@@ -1,0 +1,13 @@
+{
+ "suite": "toy_biped",
+ "evaluator": "simlab.sweep:toy_evaluate",
+ "seeds": {"start": 0, "count": 200},
+ "params": {"horizon_s": 2.0},
+ "conditions": [
+  {"name": "push_0.3", "push": 0.3},
+  {"name": "push_0.7", "push": 0.7},
+  {"name": "push_1.0", "push": 1.0}
+ ],
+ "metrics": {"upright_time": "higher"},
+ "margin": {"success": 0.0, "upright_time": 0.0}
+}
