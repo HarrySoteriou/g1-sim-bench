@@ -142,31 +142,30 @@ sensitivity as seed-dependent and avoid a population-wide robustness claim.
 
 ## Gait fine-tune, 9-10 Dec 2026
 
-The stock policies walk upright and pass the speed gate (median 0.44 and 0.46 m/s at a
-0.5 m/s command) but fail the gait gate on cadence
-(3.7-4.1 steps/s against the 3.5 cap). mjlab's G1 recipe sets its `air_time` reward to
-weight 0. `python -m g1_bench.finetune` resumes a checkpoint with that reward switched on:
-weight 0.5, paying each foot while its air time is between 0.2 and 0.5 s, with the command
-threshold lowered to 0.1 so the 0.5 m/s walk command counts. Nothing else in the recipe or
-the gates changes.
+The stock policies of all three training seeds (42, 43, 44) walk upright and pass the speed
+gate (median 0.44, 0.46 and 0.45 m/s at a 0.5 m/s command) but fail the gait gate on
+cadence (3.7-4.2 steps/s against the 3.5 cap), so walk success is 0/256 for each. mjlab's
+G1 recipe sets its `air_time` reward to weight 0. `python -m g1_bench.finetune` resumes a
+checkpoint with that reward switched on: weight 0.5, paying each foot while its air time is
+between 0.2 and 0.5 s, with the command threshold lowered to 0.1 so the 0.5 m/s walk command
+counts. Nothing else in the recipe or the gates changes.
 
-The stock seed-42 and seed-43 policies at iteration 11,999 were each fine-tuned for 1,000
-iterations (98M env steps, 1-1.2 h on an RTX 3060) with the same settings. This was the
-only reward setting tried; seed 43 was run after seed 42 passed, with nothing changed.
-Scoring code is `9591178`, protocol v2, 256 worlds per cell. Each private seed was run
-once per policy.
+Each stock policy at iteration 11,999 was fine-tuned for 1,000 iterations (98M env steps,
+1-1.2 h on an RTX 3060) with the same settings. This was the only reward setting tried;
+seeds 43 and 44 were run after seed 42 passed, with nothing changed. Scoring code is
+`9591178`, protocol v2, 256 worlds per cell; development seeds 29 (walk) and 30 (stand).
+Each private seed was run once per policy.
 
-| Cell | Seed 42, development (29 walk, 30 stand) | Seed 42, private | Seed 43, development | Seed 43, private |
+| Training seed | Walk, development | Walk, private | Cadence, development, p10 / median / p90 / max (steps/s) | Stand suite, development / private (nominal, half dt, 4x iterations) |
 |---|---|---|---|---|
-| Walk success | 252/256 = 0.984 [0.961, 0.994] | 251/256 = 0.980 [0.955, 0.992] | 256/256 = 1.000 [0.985, 1.000] | 256/256 = 1.000 [0.985, 1.000] |
-| Walk cadence, p10 / median / p90 / max (steps/s) | 2.88 / 2.99 / 3.22 / 3.33 | 2.88 / 2.99 / 3.22 / 3.44 | 2.44 / 2.55 / 2.55 / 2.77 | 2.44 / 2.55 / 2.55 / 2.66 |
-| Stand suite: nominal / half dt / 4x iterations | 0.992 / 0.992 / 0.992 | 0.988 / 0.996 / 0.988 | 0.992 / 0.996 / 0.988 | 0.988 / 0.992 / 0.988 |
-| Solver and control gates | pass | pass | pass | pass |
+| 42 | 252/256 = 0.984 [0.961, 0.994] | 251/256 = 0.980 [0.955, 0.992] | 2.88 / 2.99 / 3.22 / 3.33 (private max 3.44) | 0.992, 0.992, 0.992 / 0.988, 0.996, 0.988 |
+| 43 | 256/256 = 1.000 [0.985, 1.000] | 256/256 = 1.000 [0.985, 1.000] | 2.44 / 2.55 / 2.55 / 2.77 (private max 2.66) | 0.992, 0.996, 0.988 / 0.988, 0.992, 0.988 |
+| 44 | 256/256 = 1.000 [0.985, 1.000] | 256/256 = 1.000 [0.985, 1.000] | 2.55 / 2.55 / 2.66 / 2.77 (private max 2.77) | 0.984, 0.992, 0.984 / 1.000, 1.000, 1.000 |
 
-The seed-42 walk failures are task-speed failures; gait, upright, smooth and physics pass
-in every development episode of both policies. The two seeds settle on different cadences
-(about 3.0 and 2.5 steps/s), both under the cap. This is two training seeds and one reward
-setting.
+The solver and control gates pass for every policy on both seeds. The seed-42 walk failures
+are task-speed failures; gait, upright, smooth and physics pass in every development episode
+of all three policies. Seed 42 settles at about 3.0 steps/s, seeds 43 and 44 at about 2.5,
+all under the cap. This is three training seeds and one reward setting.
 
 The same stand push/lag sweep (v2, sweep seed 31, 256 worlds per cell) on the fine-tuned
 seed-42 policy, next to the stock seed-42 policy it started from:

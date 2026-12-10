@@ -28,19 +28,19 @@ result. The package READMEs describe the scoring conditions.
   and 43), 4096 environments and 12,000 iterations each with mjlab defaults.
   One RTX PRO 6000 run used about 1.5 GPU-hours at 223k environment steps/s.
 - **Walking: the evaluator caught a gait defect, and a one-reward fix passes.**
-  The stock policies walk upright and pass the speed gate (median 0.44 and
-  0.46 m/s at a 0.5 m/s command) but step at 3.77 and 3.88
-  steps/s (median), above the 3.5 steps/s gait cap, so walk success is 0/256
-  under both gate protocols. mjlab's G1 recipe ships its stride (`air_time`)
-  reward at weight 0. `python -m g1_bench.finetune` resumes a stock policy
-  with that reward on, and nothing else changed, including the gates. Both
-  seeds were fine-tuned for 1,000 iterations (98M env steps, about 1 hour each
-  on an RTX 3060). Seed 42 walks 252/256 = 0.984 [0.961, 0.994] on the
-  development seed at a median 2.99 steps/s, and 251/256 = 0.980
-  [0.955, 0.992] on a private seed run once. Seed 43, run afterwards with
-  nothing changed, walks 256/256 on both (95% interval [0.985, 1.000]) at a
-  median 2.55 steps/s. Alternation is 1.0 and the stand suite stays at 0.99
-  for both. This is two training seeds and the only reward setting tried. See
+  The stock policies of all three training seeds (42, 43, 44) walk upright
+  and pass the speed gate (median 0.44-0.46 m/s at a 0.5 m/s command) but
+  step at 3.77, 3.88 and 3.99 steps/s (median), above the 3.5 steps/s gait
+  cap, so walk success is 0/256 for each. mjlab's G1 recipe ships its stride
+  (`air_time`) reward at weight 0. `python -m g1_bench.finetune` resumes a
+  stock policy with that reward on, and nothing else changed, including the
+  gates. Each seed was fine-tuned for 1,000 iterations (98M env steps, about
+  1 hour each on an RTX 3060). On a private seed, run once per policy, the
+  three fine-tuned policies walk 251/256 = 0.980 [0.955, 0.992], 256/256 and
+  256/256 (95% interval [0.985, 1.000]); on the development seed 252/256,
+  256/256 and 256/256, at medians of 2.99, 2.55 and 2.55 steps/s. Alternation
+  is 1.0 and the stand suite stays at 0.98 or above. This is three training
+  seeds and the only reward setting tried. See
   [the fine-tune results](g1_bench/README.md#gait-fine-tune-9-10-dec-2026) and
   the [seed-42 video](results/videos/mjlab_gait_a1_walk_seed29.mp4).
 - **Standing under pushes passes.** Stand-suite success under v2 is 1.000 for
