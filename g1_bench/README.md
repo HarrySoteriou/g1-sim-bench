@@ -140,7 +140,7 @@ The push sweep is similar across the two training seeds. At eight lag steps, the
 substantially in success and upright survival. With two training seeds, report that latency
 sensitivity as seed-dependent and avoid a population-wide robustness claim.
 
-## Gait fine-tune, 9 Dec 2026
+## Gait fine-tune, 9-10 Dec 2026
 
 The stock policies walk upright and pass the speed gate (median 0.44 and 0.46 m/s at a
 0.5 m/s command) but fail the gait gate on cadence
@@ -150,22 +150,26 @@ weight 0.5, paying each foot while its air time is between 0.2 and 0.5 s, with t
 threshold lowered to 0.1 so the 0.5 m/s walk command counts. Nothing else in the recipe or
 the gates changes.
 
-Seed 42 at iteration 11,999 was fine-tuned for 1,000 iterations (98M env steps, 1 h on an
-RTX 3060). This was the only variant tried. Scoring code is `9591178`, protocol v2, 256
-worlds per cell.
+The stock seed-42 and seed-43 policies at iteration 11,999 were each fine-tuned for 1,000
+iterations (98M env steps, 1-1.2 h on an RTX 3060) with the same settings. This was the
+only reward setting tried; seed 43 was run after seed 42 passed, with nothing changed.
+Scoring code is `9591178`, protocol v2, 256 worlds per cell. Each private seed was run
+once per policy.
 
-| Cell | Development seeds (29 walk, 30 stand) | Private seed (one run) |
-|---|---|---|
-| Walk success | 252/256 = 0.984 [0.961, 0.994] | 251/256 = 0.980 [0.955, 0.992] |
-| Walk cadence, p10 / median / p90 / max | 2.88 / 2.99 / 3.22 / 3.33 steps/s | 2.88 / 2.99 / 3.22 / 3.44 steps/s |
-| Stand suite: nominal / half dt / 4x iterations | 0.992 / 0.992 / 0.992 | 0.988 / 0.996 / 0.988 |
-| Solver and control gates | pass | pass |
+| Cell | Seed 42, development (29 walk, 30 stand) | Seed 42, private | Seed 43, development | Seed 43, private |
+|---|---|---|---|---|
+| Walk success | 252/256 = 0.984 [0.961, 0.994] | 251/256 = 0.980 [0.955, 0.992] | 256/256 = 1.000 [0.985, 1.000] | 256/256 = 1.000 [0.985, 1.000] |
+| Walk cadence, p10 / median / p90 / max (steps/s) | 2.88 / 2.99 / 3.22 / 3.33 | 2.88 / 2.99 / 3.22 / 3.44 | 2.44 / 2.55 / 2.55 / 2.77 | 2.44 / 2.55 / 2.55 / 2.66 |
+| Stand suite: nominal / half dt / 4x iterations | 0.992 / 0.992 / 0.992 | 0.988 / 0.996 / 0.988 | 0.992 / 0.996 / 0.988 | 0.988 / 0.992 / 0.988 |
+| Solver and control gates | pass | pass | pass | pass |
 
-Walk failures are task-speed failures; gait, upright, smooth and physics pass in every
-development episode. This is one training seed and one reward setting.
+The seed-42 walk failures are task-speed failures; gait, upright, smooth and physics pass
+in every development episode of both policies. The two seeds settle on different cadences
+(about 3.0 and 2.5 steps/s), both under the cap. This is two training seeds and one reward
+setting.
 
 The same stand push/lag sweep (v2, sweep seed 31, 256 worlds per cell) on the fine-tuned
-policy, next to the stock seed-42 policy it started from:
+seed-42 policy, next to the stock seed-42 policy it started from:
 
 | Condition | Stock s42 | Fine-tuned |
 |---|---:|---:|
@@ -175,7 +179,7 @@ policy, next to the stock seed-42 policy it started from:
 | Push 0.6 m/s, lag 8 steps (40 ms) | 0.348 (upright 0.844) | 0.578 (upright 0.930) |
 
 Push robustness is unchanged within the intervals. At 40 ms of lag the fine-tuned policy
-does better than the policy it started from; with one fine-tuned seed, and the two stock
+does better than the policy it started from; with one swept fine-tuned seed, and the two stock
 seeds already differing there (0.348 and 0.191), this is not a general latency claim.
 
 ## Limits

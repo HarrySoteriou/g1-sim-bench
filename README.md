@@ -32,15 +32,17 @@ result. The package READMEs describe the scoring conditions.
   0.46 m/s at a 0.5 m/s command) but step at 3.77 and 3.88
   steps/s (median), above the 3.5 steps/s gait cap, so walk success is 0/256
   under both gate protocols. mjlab's G1 recipe ships its stride (`air_time`)
-  reward at weight 0. `python -m g1_bench.finetune` resumes the seed-42 policy
-  with that reward on, and nothing else changed, including the gates. After 1,000
-  iterations (98M env steps, about 1 hour on an RTX 3060), walk success is
-  252/256 = 0.984 [0.961, 0.994] on the development seed, at a median
-  2.99 steps/s with alternation 1.0. A private seed, run once, gave
-  251/256 = 0.980 [0.955, 0.992]. The stand suite stays at 0.99. This is one
-  training seed and the only reward setting tried. See
-  [the fine-tune results](g1_bench/README.md#gait-fine-tune-9-dec-2026) and the
-  [video](results/videos/mjlab_gait_a1_walk_seed29.mp4).
+  reward at weight 0. `python -m g1_bench.finetune` resumes a stock policy
+  with that reward on, and nothing else changed, including the gates. Both
+  seeds were fine-tuned for 1,000 iterations (98M env steps, about 1 hour each
+  on an RTX 3060). Seed 42 walks 252/256 = 0.984 [0.961, 0.994] on the
+  development seed at a median 2.99 steps/s, and 251/256 = 0.980
+  [0.955, 0.992] on a private seed run once. Seed 43, run afterwards with
+  nothing changed, walks 256/256 on both (95% interval [0.985, 1.000]) at a
+  median 2.55 steps/s. Alternation is 1.0 and the stand suite stays at 0.99
+  for both. This is two training seeds and the only reward setting tried. See
+  [the fine-tune results](g1_bench/README.md#gait-fine-tune-9-10-dec-2026) and
+  the [seed-42 video](results/videos/mjlab_gait_a1_walk_seed29.mp4).
 - **Standing under pushes passes.** Stand-suite success under v2 is 1.000 for
   both seeds (v1: 0.816 and 0.863, failing only on impact peaks). The
   seed-42 push sweep under v2 keeps 0.988 success at 0.9 m/s and drops to
@@ -91,7 +93,7 @@ video rendering, system ID and the optional Slurm scripts in `g1_bench/hpc/`.
 
 ## Limits
 
-- Except for the fine-tuned walker's private-seed run (whose reports name the
+- Except for the fine-tuned walkers' private-seed runs (whose reports name the
   seed and are kept out of this repository), these are development results on
   public seeds, not a held-out evaluation.
 - In a separate development replay, a v1 stand run differed from the saved
